@@ -1,9 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Github, ExternalLink, ArrowRight, Loader2, Star, GitFork, ChevronDown, ChevronUp, Cpu } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { FEATURED_PROJECTS, GITHUB_USERNAME } from '../../data/profile';
+import { FEATURED_PROJECTS, GITHUB_USERNAME, CURATED_REPOS } from '../../data/profile';
 
-const FEATURED_REPO_NAMES = new Set(FEATURED_PROJECTS.map((p) => p.repoName));
+const CURATED_REPO_ORDER = new Map(CURATED_REPOS.map((name, i) => [name, i]));
+const CURATED_FALLBACK_REPOS = CURATED_REPOS.map((name, i) => ({
+  id: `curated-${i}`,
+  title: name.replace(/-/g, ' ').replace(/_/g, ' '),
+  originalName: name,
+  description: 'Open-source AI and software engineering project on GitHub.',
+  tags: ['Software'],
+  link: `https://github.com/${GITHUB_USERNAME}/${name}`,
+  homepage: null,
+  stars: null,
+  forks: null,
+}));
 
 function TiltCard({ children, className }) {
   const x = useMotionValue(0);
@@ -73,15 +84,28 @@ function FeaturedCard({ project, index }) {
               {project.subtitle}
             </p>
           </div>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="touch-target flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-brand-section hover:bg-soft-teal text-brand-dark text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all shrink-0 border border-brand-border hover:border-brand-teal/30"
-          >
-            <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span className="hidden xs:inline">GitHub</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-target flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-brand-teal hover:bg-brand-teal-light text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all shrink-0 shadow-teal-glow"
+              >
+                <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden />
+                <span>{project.liveLabel || 'Live'}</span>
+              </a>
+            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="touch-target flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-brand-section hover:bg-soft-teal text-brand-dark text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all shrink-0 border border-brand-border hover:border-brand-teal/30"
+            >
+              <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
 
         {/* Metrics */}
@@ -156,7 +180,7 @@ function FeaturedCard({ project, index }) {
 }
 
 export default function Projects() {
-  const [repos, setRepos] = useState([]);
+  const [repos, setRepos] = useState(CURATED_FALLBACK_REPOS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -164,12 +188,13 @@ export default function Projects() {
     const fetchRepos = async () => {
       try {
         const response = await fetch(
-          `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=12`
+          `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`
         );
         if (!response.ok) throw new Error('Failed to fetch projects');
         const data = await response.json();
         const formatted = data
-          .filter((repo) => !repo.fork && !FEATURED_REPO_NAMES.has(repo.name))
+          .filter((repo) => !repo.fork && CURATED_REPO_ORDER.has(repo.name))
+          .sort((a, b) => CURATED_REPO_ORDER.get(a.name) - CURATED_REPO_ORDER.get(b.name))
           .map((repo) => ({
             id: repo.id,
             title: repo.name.replace(/-/g, ' ').replace(/_/g, ' '),
@@ -181,7 +206,9 @@ export default function Projects() {
             stars: repo.stargazers_count,
             forks: repo.forks_count,
           }));
-        setRepos(formatted);
+        if (formatted.length > 0) {
+          setRepos(formatted);
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -205,22 +232,14 @@ export default function Projects() {
 
       {/* GitHub repos */}
       <div>
-        <p className="section-label mb-3 sm:mb-4">More on GitHub</p>
+        <p className="section-label mb-3 sm:mb-4">Selected Open-Source Projects</p>
 
         {loading && (
-          <div className="h-28 flex items-center justify-center">
-            <Loader2 className="w-7 h-7 animate-spin text-brand-teal" />
+          <div className="h-16 flex items-center justify-center">
+            <Loader2 className="w-6 h-6 animate-spin text-brand-teal" />
           </div>
         )}
-        {error && (
-          <div className="h-28 flex flex-col items-center justify-center text-red-500 gap-3 text-sm">
-            <p className="font-medium">Could not load repositories.</p>
-            <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="text-brand-teal font-bold underline">
-              View GitHub
-            </a>
-          </div>
-        )}
-        {!loading && !error && (
+        {!loading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-5">
             {repos.map((project, index) => (
               <motion.div
@@ -243,14 +262,16 @@ export default function Projects() {
                       e.target.parentElement.classList.add('bg-soft-teal');
                     }}
                   />
-                  <div className="absolute bottom-2 left-2 flex gap-1.5 text-white text-[9px] sm:text-[10px] font-bold">
-                    <span className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full">
-                      <Star className="w-2.5 h-2.5 fill-cta-yellow text-cta-yellow" /> {project.stars}
-                    </span>
-                    <span className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full">
-                      <GitFork className="w-2.5 h-2.5" /> {project.forks}
-                    </span>
-                  </div>
+                  {!error && project.stars !== null && (
+                    <div className="absolute bottom-2 left-2 flex gap-1.5 text-white text-[9px] sm:text-[10px] font-bold">
+                      <span className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full">
+                        <Star className="w-2.5 h-2.5 fill-cta-yellow text-cta-yellow" /> {project.stars}
+                      </span>
+                      <span className="flex items-center gap-1 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full">
+                        <GitFork className="w-2.5 h-2.5" /> {project.forks}
+                      </span>
+                    </div>
+                  )}
                   {project.tags[0] !== 'Software' && (
                     <span className="absolute top-2 right-2 px-1.5 sm:px-2 py-0.5 bg-brand-teal/90 text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-white rounded-full">
                       {project.tags[0]}

@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<!-- Markdown discovery: https://chandril-dev.online/llms.txt -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://chandril-dev.online/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://chandril-dev.online/tab-image.png</image:loc>
-      <image:title>Chandril Mallick — AI Engineer &amp; Full-Stack Developer</image:title>
+      <image:loc>https://chandril-dev.online/og-image.png</image:loc>
+      <image:title>Chandril Mallick — AI Engineer (RAG &amp; LLMs), Founder of PathShala AI</image:title>
     </image:image>
     <image:image>
       <image:loc>https://chandril-dev.online/profile.jpeg</image:loc>

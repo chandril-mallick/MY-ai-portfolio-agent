@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, BookOpen, CheckCircle2, Award } from 'lucide-react';
+import { GraduationCap, Briefcase, BookOpen, CheckCircle2, Award, ExternalLink } from 'lucide-react';
 import {
   PROFILE, SUMMARY, CREDENTIALS, EDUCATION, EXPERIENCE, PUBLICATION, CERTIFICATIONS,
 } from '../../data/profile';
@@ -12,7 +12,7 @@ export default function About() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <p className="section-label mb-2 sm:mb-3">Who I Am</p>
         <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-tight font-black tracking-tight text-brand-heading">
-          AI Engineer & Full-Stack Developer
+          AI Engineer & Founder of PathShala AI
         </p>
         <p className="text-base sm:text-lg md:text-xl leading-relaxed font-medium text-brand-body mt-2 sm:mt-3">
           <span className="text-brand-dark font-black">{PROFILE.subtitle.split('·')[0].trim()}</span>
@@ -46,7 +46,9 @@ export default function About() {
           </div>
           <p className="text-brand-dark font-bold text-sm sm:text-base">{EDUCATION.degree}</p>
           <p className="text-brand-body text-xs sm:text-sm font-bold mt-1">{EDUCATION.school}</p>
-          <p className="text-brand-muted text-xs sm:text-sm mt-1">{EDUCATION.period}</p>
+          <p className="text-brand-muted text-xs sm:text-sm mt-1">
+            {EDUCATION.period}{EDUCATION.cgpa ? ` · CGPA: ${EDUCATION.cgpa}` : ''}
+          </p>
           <p className="text-brand-body text-xs sm:text-sm mt-3 leading-relaxed">
             <span className="font-bold text-brand-dark">Coursework: </span>
             {EDUCATION.coursework.join(', ')}
@@ -71,7 +73,18 @@ export default function About() {
             </div>
           </div>
           <p className="text-brand-dark font-semibold text-xs sm:text-sm md:text-base leading-snug mb-2 sm:mb-3">{PUBLICATION.title}</p>
-          <p className="text-brand-body text-xs sm:text-sm leading-relaxed">{PUBLICATION.description}</p>
+          <p className="text-brand-body text-xs sm:text-sm leading-relaxed mb-4">{PUBLICATION.description}</p>
+          {PUBLICATION.url && (
+            <a
+              href={PUBLICATION.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-soft-teal hover:bg-brand-teal text-brand-teal hover:text-white border border-brand-teal/20 text-xs font-black uppercase tracking-wider transition-all"
+            >
+              <span>View on IEEE Xplore</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+            </a>
+          )}
         </motion.div>
       </div>
 
@@ -122,10 +135,21 @@ export default function About() {
             {CERTIFICATIONS.map((cert) => (
               <div key={cert.name} className="premium-card p-3 sm:p-4 flex items-start gap-2.5 sm:gap-3">
                 <Award className="w-4 h-4 sm:w-5 sm:h-5 text-brand-teal shrink-0 mt-0.5" />
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="text-brand-dark font-bold text-xs sm:text-sm truncate">{cert.name}</p>
                   <p className="text-brand-muted text-[10px] sm:text-xs mt-0.5">{cert.issuer} · {cert.year}</p>
                   <p className="text-brand-body text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mt-1">{cert.type}</p>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] font-black text-brand-teal hover:underline mt-1.5 uppercase tracking-wider"
+                    >
+                      <span>Verify</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" aria-hidden />
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

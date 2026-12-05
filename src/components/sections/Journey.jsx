@@ -43,7 +43,7 @@ function TimelineNode({ item, index, isLast }) {
         <span className={`inline-block mb-1.5 sm:mb-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-widest bg-gradient-to-r ${TEAL_TIMELINE_STYLE} border`}>
           {item.year}
         </span>
-        <h3 className="text-brand-heading font-black text-sm sm:text-base md:text-lg tracking-tight mb-1">{item.title}</h3>
+        <h4 className="text-brand-heading font-black text-sm sm:text-base md:text-lg tracking-tight mb-1">{item.title}</h4>
         <p className="text-brand-body text-xs sm:text-sm leading-relaxed mb-2 sm:mb-3">{item.description}</p>
         <div className="flex flex-wrap gap-1 sm:gap-1.5">
           {item.tags.map((tag) => (
@@ -62,9 +62,9 @@ export default function Journey() {
     <div className="max-w-2xl mx-auto pb-4 sm:pb-10">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8 sm:mb-12">
         <p className="section-label mb-2 sm:mb-3">My Story</p>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2 sm:mb-3">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2 sm:mb-3">
           From Student to <span className="gradient-text">AI Founder</span>
-        </h2>
+        </h3>
         <p className="text-brand-body text-xs sm:text-sm md:text-base leading-relaxed">
           A timeline of key moments, breakthroughs, and ships.
         </p>

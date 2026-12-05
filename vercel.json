@@ -5,10 +5,10 @@
       "has": [
         {
           "type": "host",
-          "value": "chandril-dev.online"
+          "value": "www.chandril-dev.online"
         }
       ],
-      "destination": "https://www.chandril-dev.online/:path*",
+      "destination": "https://chandril-dev.online/:path*",
       "permanent": true
     }
   ],
@@ -20,6 +20,20 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-XSS-Protection", "value": "1; mode=block" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(.*\\.md)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
     },
     {

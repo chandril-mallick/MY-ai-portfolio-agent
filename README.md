@@ -1,6 +1,6 @@
 # Chandril Mallick | AI & ML Engineer Portfolio
 
-[![Live Preview](https://img.shields.io/badge/Live-Preview-brightgreen?style=for-the-badge&logo=vercel)](https://my-ai-portfolio-agent.vercel.app/)
+[![Live Site](https://img.shields.io/badge/Live-chandril--dev.online-brightgreen?style=for-the-badge&logo=vercel)](https://chandril-dev.online/)
 
 A modern, interactive portfolio website built for an Applied Machine Learning Engineer. This project showcases dynamic project fetching from GitHub, system design expertise, and a fluid, "agentic" UI.
 
@@ -25,8 +25,8 @@ A modern, interactive portfolio website built for an Applied Machine Learning En
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/chandril-mallick/portfolio.git
-    cd portfolio
+    git clone https://github.com/chandril-mallick/MY-ai-portfolio-agent.git
+    cd MY-ai-portfolio-agent
     ```
 
 2.  **Install dependencies**

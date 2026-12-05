@@ -1,4 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
+# Markdown profile: https://chandril-dev.online/llms.txt
 User-agent: *
 Allow: /
 

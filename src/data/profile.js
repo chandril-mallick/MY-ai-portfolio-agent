@@ -1,36 +1,38 @@
 export const PROFILE = {
   name: 'Chandril Mallick',
-  title: 'AI Full-Stack Developer',
-  subtitle: 'CSE @ Brainware University · RAG · NLP · Health-Tech AI',
+  title: 'AI Engineer',
+  subtitle: 'CSE @ Brainware University · RAG · LLMs · Healthcare AI',
   headline: 'Building AI Products That Solve Real Problems.',
-  roles: ['AI Engineer', 'Full Stack Developer', 'Startup Founder', 'IEEE Researcher'],
+  roles: ['AI Engineer', 'Full Stack Developer', 'Founder of PathShala AI', 'IEEE Researcher'],
   email: 'chandrilmallick1@gmail.com',
   phone: '+91-9733960909',
   location: 'Kolkata, India',
-  linkedin: 'https://linkedin.com/in/chandril-mallick',
+  linkedin: 'https://www.linkedin.com/in/chandril-mallick/',
   github: 'https://github.com/chandril-mallick',
+  kaggle: 'https://www.kaggle.com/chandrilmallick',
   portfolio: 'https://chandril-dev.online/',
   resumeUrl: '/Chandril_Mallick_Resume.pdf',
-  avatar: '/profile.jpeg',
+  avatar: '/profile-avatar.webp',
   openToWork: true,
   calendly: 'https://calendly.com/chandrilmallick1/30min',
 };
 
 export const SUMMARY =
-  'CSE undergraduate at Brainware University specializing in AI Full-Stack Development. I focus on building production-ready RAG systems, NLP pipelines, and robust web applications.';
+  'B.Tech CSE undergraduate at Brainware University, Kolkata (2023–2027). AI Engineer building retrieval-augmented generation (RAG), NLP, and healthcare-AI systems with Python, LangChain, FAISS, PyTorch, FastAPI, and React.';
 
 export const CREDENTIALS = [
   'Built RAG systems for 10,000+ documents',
   'Optimized local LLM inference pipelines',
   'Published IEEE Researcher (2026)',
-  'Top 1,000 National Innovator',
-  'HP Dreams Unlocked Finalist'
+  'Top 1,000 Innovators — SBI Youth Ideathon 2025',
+  'HP Dreams Unlocked Top 25 Finalist (2025)',
 ];
 
 export const EDUCATION = {
   degree: 'B.Tech in Computer Science and Engineering',
   school: 'Brainware University, Kolkata',
   period: '2023 — 2027',
+  cgpa: '8.3/10',
   coursework: [
     'Data Structures and Algorithms',
     'DBMS',
@@ -43,13 +45,11 @@ export const EXPERIENCE = [
   {
     role: 'Machine Learning Engineering Intern',
     company: 'FlyRank AI',
-    period: 'July 2026 — Present',
+    period: 'Jul 2026 — Aug 2026',
     logo: '✈️',
     highlights: [
-      'Accepted into the FlyRank AI program to optimize machine learning systems and ranking pipelines.',
-      'Collaborating on training, evaluating, and fine-tuning ranking algorithms and ML workflows.',
-      'Designing robust feature engineering processes and data validation steps for high-throughput ranking.',
-      'Improving inference efficiency and integrating models with product backends.',
+      'Built semantic-retrieval and intent-classification pipelines over 50,000+ search queries and 2 GB+ of search logs (Python, Sentence-Transformers, scikit-learn).',
+      'Built embedding-based evaluation pipelines that cut manual relevance review from 4 hours to 45 minutes per cycle across 20+ production search workloads.',
     ],
   },
   {
@@ -58,10 +58,8 @@ export const EXPERIENCE = [
     period: 'Sep 2025 — Nov 2025',
     logo: '🔵',
     highlights: [
-      'Developed NLP pipelines for text preprocessing, feature extraction, and model training workflows.',
-      'Exposed machine learning models through scalable REST APIs using FastAPI.',
-      'Improved data processing efficiency through optimized preprocessing and validation workflows.',
-      'Curated and annotated datasets for supervised learning applications.',
+      'Architected end-to-end PyTorch and TensorFlow NLP pipelines covering preprocessing, feature engineering, and supervised training across 25,000+ labeled records, achieving 90%+ evaluation accuracy.',
+      'Deployed trained models through FastAPI REST APIs, reducing inference latency from 800 ms to 520 ms while supporting 1,000+ API requests/day.',
     ],
   },
 ];
@@ -73,6 +71,8 @@ export const FEATURED_PROJECTS = [
     subtitle: 'Privacy-First Educational AI Platform',
     problem: 'Students lack affordable, offline-capable AI tutors that can work with their own study materials.',
     solution: 'A fully local, end-to-end RAG platform that tutors, plans, quizzes, and chats with 10,000+ academic documents — no external API required.',
+    liveUrl: 'https://www.dabbabot.com/',
+    liveLabel: 'Live',
     github: 'https://github.com/chandril-mallick/study-copilot',
     repoName: 'study-copilot',
     tags: ['RAG', 'LangChain', 'FastAPI', 'React', 'FAISS'],
@@ -96,7 +96,9 @@ export const FEATURED_PROJECTS = [
     title: 'SmartSant-IoT',
     subtitle: 'Multi-Modal Early Disease Prediction System',
     problem: 'Rural healthcare lacks affordable diagnostic tools for early detection of urinary and GI tract disorders.',
-    solution: 'An IoT-powered multi-modal AI platform combining urine analysis, CKD risk prediction, and stool image classification with 93%+ accuracy.',
+    solution: 'An IoT-powered multi-modal AI platform combining urine analysis, CKD risk prediction, and stool image classification achieving 93.06% UTI detection accuracy.',
+    liveUrl: 'https://smartsant-iot---early-disease-prediction-system.streamlit.app/',
+    liveLabel: 'Live Demo',
     github: 'https://github.com/chandril-mallick/SmartSant-IoT---Early-Disease-Prediction-System',
     repoName: 'SmartSant-IoT---Early-Disease-Prediction-System',
     tags: ['Healthcare AI', 'FastAPI', 'PyTorch', 'Streamlit', 'SHAP'],
@@ -108,7 +110,7 @@ export const FEATURED_PROJECTS = [
     architecture: 'IoT Sensors → Image + JSON → FastAPI → EfficientNet-B0 / LightGBM → SHAP Explainability → Streamlit Dashboard',
     highlights: [
       'Multi-modal platform: urine disease detection, CKD risk prediction, and stool image classification.',
-      'Models include Random Forest, LightGBM, Neural Networks, and EfficientNet-B0 — 93.06% UTI accuracy.',
+      'Models include Random Forest, LightGBM, Neural Networks, and EfficientNet-B0 — 93.06% UTI detection accuracy.',
       'Preprocessing: KNN imputation, SMOTE, outlier removal, feature scaling, and data augmentation.',
       'Production FastAPI services with OpenAPI docs for JSON and image-based inference.',
       'Explainable AI with SHAP and Grad-CAM for clinical decision support.',
@@ -120,16 +122,25 @@ export const FEATURED_PROJECTS = [
 export const PUBLICATION = {
   title:
     'A Low-Cost Smart IoT-Enabled Multimodal Sanitation System for Health Monitoring and Urinary–GI Disorders Detection via Bio-Waste Analysis',
-  venue: 'IEEE',
+  venue: 'IEEE Conference',
   year: '2026',
+  url: 'https://ieeexplore.ieee.org/document/11496008',
   description:
-    'Co-authored IEEE publication combining IoT systems and machine learning for early disease detection. Developed predictive models achieving 94% classification accuracy for healthcare monitoring applications.',
+    'Co-authored IEEE publication combining IoT systems and machine learning for early disease detection, achieving 93.06% UTI detection accuracy.',
 };
 
 export const ACHIEVEMENTS = [
-  'Top 1,000 Innovator among 10,000+ nationwide participants.',
-  'Top 25 Finalist — HP Dreams Unlocked (Tech Track) for Study Copilot.',
-  'Participated in Hack4Delhi, CONVOLVE 4.0, and Code Clash hackathons.',
+  'Top 1,000 Innovators of 10,000+ nationwide — SBI Youth Ideathon 2025, for SmartSant-IoT.',
+  'Top 25 Finalist — HP Dreams Unlocked, Tech Track 2025, for Dabba AI.',
+  'Finalist — Brainware AI Hackathon.',
+  'Participant — Hack4Delhi, CONVOLVE 4.0, Code Clash.',
+];
+
+export const HACKATHONS = [
+  { name: 'Brainware AI Hackathon', result: 'Finalist' },
+  { name: 'Hack4Delhi', result: 'Participant' },
+  { name: 'CONVOLVE 4.0', result: 'Participant' },
+  { name: 'Code Clash', result: 'Participant' },
 ];
 
 export const SKILL_CATEGORIES = [
@@ -201,60 +212,60 @@ export const IMPACT_METRICS = [
   { label: 'AI Projects', value: 10, suffix: '+' },
   { label: 'GitHub Repos', value: 25, suffix: '+' },
   { label: 'Technologies', value: 15, suffix: '+' },
-  { label: 'IEEE Research', value: 2026, suffix: ' · Pub' },
-  { label: 'Hackathons', value: 3, suffix: '' },
-  { label: 'Accuracy', value: 94, suffix: '%' },
+  { label: 'IEEE Paper · 2026', value: 1, suffix: '' },
+  { label: 'Hackathons', value: 4, suffix: '' },
+  { label: 'UTI Detection Accuracy', value: 93.06, suffix: '%' },
 ];
 
 export const TIMELINE = [
   {
     year: '2023',
     title: 'Started the Journey',
-    description: 'Joined Brainware University for B.Tech in CSE. Fell in love with Python and started building CLI tools.',
+    description: 'Joined Brainware University for B.Tech in CSE. Built foundations in Python, C, and data structures.',
     tags: ['Python', 'C', 'Algorithms'],
     icon: '🎓',
   },
   {
     year: '2024',
     title: 'Full Stack Foundations',
-    description: 'Built first full-stack web apps with React and FastAPI. Explored databases, REST APIs, and cloud deployment.',
+    description: 'Built full-stack web apps with React and FastAPI. Explored databases, REST APIs, and cloud deployment.',
     tags: ['React', 'FastAPI', 'MySQL', 'Docker'],
     icon: '🛠️',
   },
   {
     year: '2025 Q1',
     title: 'AI & ML Deep Dive',
-    description: 'Discovered LangChain and FAISS. Built first RAG pipeline. Joined Samsung Innovation Campus as AI Intern.',
-    tags: ['LangChain', 'FAISS', 'RAG', 'Samsung Internship'],
+    description: 'Discovered LangChain and FAISS, and built my first end-to-end RAG pipelines and semantic retrieval workflows.',
+    tags: ['LangChain', 'FAISS', 'RAG'],
     icon: '🧠',
   },
   {
-    year: '2025 Q3',
-    title: 'Built Production AI Systems',
-    description: 'Launched Dabba AI — a local, offline RAG platform for 10,000+ documents. 40% latency reduction.',
-    tags: ['RAG', 'LLM', 'Production', 'FastAPI'],
+    year: '2025',
+    title: 'Samsung Internship, Dabba AI & National Recognition',
+    description: 'AI Intern at Samsung Innovation Campus (Sep–Nov 2025). Launched Dabba AI for 10,000+ documents, ranked Top 1,000 at SBI Youth Ideathon 2025 (SmartSant-IoT), and reached Top 25 Finalist at HP Dreams Unlocked 2025 (Dabba AI).',
+    tags: ['Samsung Innovation Campus', 'Dabba AI', 'SBI Youth Ideathon', 'HP Top 25'],
     icon: '🚀',
   },
   {
     year: '2026',
-    title: 'IEEE Publication & Recognition',
-    description: 'Co-authored IEEE paper on SmartSant-IoT. Ranked Top 1,000 nationally. HP Dreams Unlocked Top 25 Finalist.',
-    tags: ['IEEE', 'Healthcare AI', 'Top 1K Innovator'],
+    title: 'IEEE Publication & FlyRank AI',
+    description: 'Co-authored IEEE conference paper on SmartSant-IoT (93.06% UTI detection accuracy). Completed Machine Learning Engineering Internship at FlyRank AI (Jul–Aug 2026).',
+    tags: ['IEEE Xplore', 'Healthcare AI', 'FlyRank AI'],
     icon: '📜',
   },
   {
     year: 'Today',
-    title: 'Machine Learning @ FlyRank AI',
-    description: 'Accepted as a Machine Learning Engineering Intern at FlyRank AI. Optimizing ranking algorithms and ML workflows while building PathShala AI.',
-    tags: ['FlyRank AI', 'Machine Learning', 'PathShala AI'],
-    icon: '✈️',
+    title: 'Building PathShala AI · B.Tech Final Year',
+    description: 'Scaling PathShala AI — Bengali-first voice AI tutor for JEE, NEET, WBJEE & UPSC — while completing B.Tech CSE at Brainware University.',
+    tags: ['PathShala AI', 'Voice AI', 'RAG', 'B.Tech 2027'],
+    icon: '🚀',
   },
 ];
 
 export const STARTUPS = [
   {
     id: 'pathshala-ai',
-    logoUrl: '/pathshala-logo.png',
+    logoUrl: '/pathshala-logo.webp',
     name: 'PathShala AI',
     tagline: 'Speak in Bengali. Crack Any Exam.',
     status: 'Beta Cohort',
@@ -270,10 +281,26 @@ export const STARTUPS = [
 ];
 
 export const CERTIFICATIONS = [
-  { name: 'FlyRank AI Internship', issuer: 'FlyRank Corp.', year: '2026', type: 'Machine Learning Engineering Intern' },
-  { name: 'Samsung Innovation Campus', issuer: 'Samsung', year: '2025', type: 'AI & ML Internship' },
+  { name: 'ML Engineering Internship', issuer: 'FlyRank AI', year: '2026', type: 'Jul — Aug 2026' },
+  { name: 'IBM Industrial Training', issuer: 'IBM', year: '2026', type: 'Jul — Aug 2026' },
+  { name: 'Samsung Innovation Campus', issuer: 'Samsung', year: '2025', type: 'AI Intern (Sep — Nov)' },
+  {
+    name: 'IEEE Conference Publication',
+    issuer: 'IEEE Xplore',
+    year: '2026',
+    type: 'Co-Author',
+    url: 'https://ieeexplore.ieee.org/document/11496008',
+  },
   { name: 'HP Dreams Unlocked', issuer: 'HP India', year: '2025', type: 'Top 25 Finalist' },
-  { name: 'IEEE Publication', issuer: 'IEEE', year: '2026', type: 'Co-Author' },
+  { name: 'Microsoft Certified Professional', issuer: 'Microsoft', year: 'Cloud', type: 'Cloud Completion' },
 ];
 
 export const GITHUB_USERNAME = 'chandril-mallick';
+
+export const CURATED_REPOS = [
+  'crashlens_ai',
+  'VoiceFlow-AI',
+  'sdn-net-guard',
+  'ddos-attack-detection-sdn-ann',
+  'quoteflow-ai-service',
+];

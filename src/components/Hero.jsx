@@ -4,7 +4,7 @@ import {
   Terminal as TerminalIcon, Download, Calendar, Briefcase, ChevronDown, Volume2,
 } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import { PROFILE, IMPACT_METRICS } from '../data/profile';
+import { PROFILE, IMPACT_METRICS, PUBLICATION, FEATURED_PROJECTS, STARTUPS } from '../data/profile';
 import { getAIResponse } from '../lib/getAIResponse';
 import { playSound } from '../lib/sound';
 
@@ -16,7 +16,8 @@ const SUGGESTED_PROMPTS = [
   { label: "Tell me about your research.", query: "Tell me about your research." },
 ];
 
-function MagneticButton({ children, as: Component = 'button', ...props }) {
+function MagneticButton({ children, as = 'button', ...props }) {
+  const Tag = as;
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { damping: 15, stiffness: 150, mass: 0.1 });
@@ -43,7 +44,7 @@ function MagneticButton({ children, as: Component = 'button', ...props }) {
       onMouseLeave={handleMouseLeave}
       className="inline-block"
     >
-      <Component {...props}>{children}</Component>
+      <Tag {...props}>{children}</Tag>
     </motion.div>
   );
 }
@@ -61,10 +62,11 @@ function AnimatedCounter({ value, suffix }) {
           started.current = true;
           const duration = 1400;
           const start = performance.now();
+          const isInt = Number.isInteger(value);
           const tick = (now) => {
             const t = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - t, 3);
-            setDisplay(Math.floor(eased * value));
+            setDisplay(isInt ? Math.floor(eased * value) : Number((eased * value).toFixed(2)));
             if (t < 1) requestAnimationFrame(tick);
             else setDisplay(value);
           };
@@ -80,6 +82,17 @@ function AnimatedCounter({ value, suffix }) {
   return <span ref={ref} className="tabular-nums">{display}{suffix}</span>;
 }
 
+/* Section labels for inline chat links */
+const SECTION_LABELS = {
+  about: 'About',
+  journey: 'My Story',
+  startups: 'Ventures',
+  projects: 'Projects',
+  skills: 'Skills',
+  fun: 'Achievements',
+  contact: 'Contact',
+};
+
 /* Stat icons */
 const STAT_ICONS = [
   <Rocket className="w-4 h-4 text-brand-teal" key="rocket" />,
@@ -92,34 +105,29 @@ export default function Hero({ onNavigate }) {
   const [query, setQuery] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const [chatLog, setChatLog] = useState([]);
-  const [showTooltip, setShowTooltip] = useState(false);
   const msgId = useRef(0);
-  const chatEndRef = useRef(null);
+  const messagesRef = useRef(null);
 
+  // Keep the newest message in view inside the chat box (never scroll the page)
   useEffect(() => {
-    const timer = setTimeout(() => setShowTooltip(true), 2800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Auto-scroll chat
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = messagesRef.current;
+    if (!el || (chatLog.length === 0 && !isThinking)) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
   }, [chatLog, isThinking]);
 
-  const appendMessage = useCallback((role, content) => {
+  const appendMessage = useCallback((role, content, target) => {
     msgId.current += 1;
-    setChatLog((prev) => [...prev, { id: msgId.current, role, content }]);
+    setChatLog((prev) => [...prev, { id: msgId.current, role, content, target }]);
   }, []);
 
   const handleSearch = useCallback(
     (text) => {
       const { content, target } = getAIResponse(text);
       playSound('success');
-      appendMessage('assistant', content);
+      appendMessage('assistant', content, target);
       setIsThinking(false);
-      setTimeout(() => onNavigate(target), 2000);
     },
-    [appendMessage, onNavigate]
+    [appendMessage]
   );
 
   const handleSubmit = async (e) => {
@@ -137,7 +145,7 @@ export default function Hero({ onNavigate }) {
   return (
     <div className="w-full min-h-[100dvh] flex flex-col justify-center px-4 sm:px-6 lg:px-8
                     pt-[calc(5.5rem+env(safe-area-inset-top,0px))] md:pt-[calc(6.5rem+env(safe-area-inset-top,0px))]
-                    pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
+                    pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-[calc(8rem+env(safe-area-inset-bottom,0px))] lg:pb-[calc(9rem+env(safe-area-inset-bottom,0px))]">
       <div className="w-full max-w-7xl mx-auto">
 
         {/* TWO-PANEL HERO GRID */}
@@ -163,6 +171,7 @@ export default function Hero({ onNavigate }) {
                     width={64}
                     height={64}
                     loading="eager"
+                    fetchPriority="high"
                   />
                 </div>
                 <span
@@ -182,8 +191,11 @@ export default function Hero({ onNavigate }) {
 
             {/* Headline */}
             <div className="space-y-3 sm:space-y-4 min-w-0">
-              <p className="section-label">IEEE Researcher · AI Engineer</p>
+              <p className="section-label">Founder of PathShala AI · IEEE Researcher</p>
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-black text-brand-heading leading-[1.1] tracking-tight">
+                <span className="sr-only sm:not-sr-only block text-sm sm:text-base font-bold text-brand-muted mb-1">
+                  Chandril Mallick, AI engineer —
+                </span>
                 Building AI Products<br />
                 That Solve <span className="text-brand-teal relative">
                   Real Problems.
@@ -208,7 +220,7 @@ export default function Hero({ onNavigate }) {
                   <p className="text-lg sm:text-xl md:text-2xl font-black text-brand-heading leading-none">
                     <AnimatedCounter value={m.value} suffix={m.suffix} />
                   </p>
-                  <p className="text-[8px] sm:text-[9px] text-brand-muted font-bold uppercase tracking-widest mt-1 leading-tight">{m.label}</p>
+                  <p className="text-[10px] sm:text-[11px] text-brand-muted font-bold uppercase tracking-wider mt-1.5 leading-tight">{m.label}</p>
                 </div>
               ))}
             </div>
@@ -248,6 +260,29 @@ export default function Hero({ onNavigate }) {
                 <span className="whitespace-nowrap">Book a Meeting</span>
               </MagneticButton>
             </div>
+
+            {/* Crawlable proof & profile links */}
+            <nav aria-label="Proof and profile links" className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-bold text-brand-body">
+              {[
+                { label: 'PathShala AI', href: STARTUPS[0]?.website },
+                { label: 'Dabba AI', href: FEATURED_PROJECTS[0]?.liveUrl },
+                { label: 'SmartSant-IoT', href: FEATURED_PROJECTS[1]?.liveUrl },
+                { label: 'IEEE Paper', href: PUBLICATION.url },
+                { label: 'GitHub', href: PROFILE.github },
+                { label: 'LinkedIn', href: PROFILE.linkedin },
+                { label: 'Kaggle', href: PROFILE.kaggle },
+              ].filter((l) => l.href).map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-teal underline decoration-brand-border hover:decoration-brand-teal underline-offset-4 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </motion.div>
 
           {/* RIGHT PANEL: AI Chatbot */}
@@ -261,7 +296,7 @@ export default function Hero({ onNavigate }) {
             <div className="flex items-center justify-between px-0.5 h-10 sm:h-12">
               <div className="flex items-center gap-2 min-w-0">
                 <Bot className="w-4 h-4 text-brand-teal shrink-0" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-body">Ask My AI Assistant</span>
+                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-body">Ask My AI Assistant</span>
               </div>
               <button
                 type="button"
@@ -287,7 +322,8 @@ export default function Hero({ onNavigate }) {
 
               {/* Messages */}
               <div
-                className="flex-1 min-h-0 overflow-y-auto space-y-3 sm:space-y-4 no-scrollbar scroll-smooth overscroll-contain relative"
+                ref={messagesRef}
+                className="flex-1 min-h-0 max-h-[320px] lg:max-h-[360px] overflow-y-auto space-y-3 sm:space-y-4 no-scrollbar scroll-smooth overscroll-contain relative"
                 aria-live="polite"
                 aria-label="Chat messages"
               >
@@ -306,7 +342,7 @@ export default function Hero({ onNavigate }) {
                           Hi, I&apos;m {PROFILE.name.split(' ')[0]}&apos;s AI
                         </p>
                         <p className="text-brand-body max-w-xs mx-auto text-xs sm:text-sm font-medium leading-relaxed">
-                          Ask about Dabba AI, SmartSant-IoT, Samsung internship, IEEE publication, skills, projects, or experience.
+                          Ask about PathShala AI, Dabba AI, SmartSant-IoT, FlyRank AI, Samsung Innovation Campus, IEEE publication, skills, or achievements.
                         </p>
                       </div>
                     </motion.div>
@@ -337,6 +373,19 @@ export default function Hero({ onNavigate }) {
                           style={msg.role === 'assistant' ? { boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' } : {}}
                         >
                           {msg.content}
+                          {msg.role === 'assistant' && SECTION_LABELS[msg.target] && (
+                            <a
+                              href={`#${msg.target}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onNavigate(msg.target);
+                              }}
+                              className="mt-2 flex items-center gap-1 text-brand-teal font-bold hover:underline underline-offset-2 w-fit"
+                            >
+                              Open {SECTION_LABELS[msg.target]}
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                            </a>
+                          )}
                         </div>
                         {msg.role === 'assistant' && (
                           <button
@@ -378,28 +427,30 @@ export default function Hero({ onNavigate }) {
                     </motion.div>
                   )}
                 </AnimatePresence>
-                <div ref={chatEndRef} />
               </div>
 
               {/* Active Project Highlight Bar to balance right panel */}
-              <div className="flex items-center justify-between px-3 py-2 bg-brand-section/80 border border-brand-border/60 rounded-xl text-[10px] text-brand-body font-medium shrink-0">
+              <div className="flex items-center justify-between px-3 py-1 bg-brand-section/80 border border-brand-border/60 rounded-xl text-[11px] text-brand-body font-medium shrink-0">
                 <div className="flex items-center gap-1.5 truncate">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse" />
                   <span className="font-bold text-brand-dark">Active Build:</span>
                   <span className="truncate text-brand-body">PathShala AI (RAG & NLP)</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('projects')}
-                  className="text-brand-teal font-bold hover:underline shrink-0 ml-2 uppercase text-[9px] tracking-wider"
+                <a
+                  href="#projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('projects');
+                  }}
+                  className="text-brand-teal font-bold hover:underline shrink-0 ml-2 uppercase text-[10px] tracking-wider py-2"
                 >
                   View Projects →
-                </button>
+                </a>
               </div>
 
               {/* Suggested Prompts */}
               <div className="space-y-2 border-t border-brand-border/60 pt-3 shrink-0">
-                <p className="text-[9px] text-brand-muted font-bold uppercase tracking-widest">Suggested Prompts:</p>
+                <p className="text-[10px] text-brand-muted font-bold uppercase tracking-widest">Try asking</p>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {SUGGESTED_PROMPTS.map((p, i) => (
                     <motion.button
@@ -415,7 +466,7 @@ export default function Hero({ onNavigate }) {
                         setTimeout(() => handleSearch(p.query), 300);
                       }}
                       disabled={isThinking}
-                      className="touch-target flex items-center justify-center text-center px-2.5 py-1.5 bg-brand-section hover:bg-soft-teal border border-brand-border hover:border-brand-teal/30 rounded-xl text-[10px] font-bold text-brand-body hover:text-brand-teal transition-all active:scale-95 disabled:opacity-50"
+                      className="touch-target flex items-center justify-center text-center px-2.5 py-1.5 bg-brand-section hover:bg-soft-teal border border-brand-border hover:border-brand-teal/30 rounded-xl text-xs font-semibold text-brand-body hover:text-brand-teal transition-all active:scale-95 disabled:opacity-50"
                     >
                       <span className="truncate">{p.label}</span>
                     </motion.button>
@@ -440,7 +491,7 @@ export default function Hero({ onNavigate }) {
                 <button
                   type="submit"
                   disabled={isThinking || !query.trim()}
-                  className="touch-target absolute right-1.5 sm:right-2 p-2 sm:p-2.5 bg-brand-teal hover:bg-brand-teal-light disabled:bg-brand-border disabled:text-brand-muted text-white rounded-lg sm:rounded-xl transition-all active:scale-95"
+                  className="touch-target absolute right-1.5 sm:right-2 p-2 sm:p-2.5 bg-brand-teal hover:bg-brand-teal-dark disabled:bg-brand-border disabled:text-brand-muted text-white rounded-lg sm:rounded-xl transition-all active:scale-95"
                   aria-label="Send message"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -457,15 +508,18 @@ export default function Hero({ onNavigate }) {
           transition={{ delay: 1.4 }}
           className="flex justify-center"
         >
-          <button
-            type="button"
-            onClick={() => onNavigate('about')}
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('about');
+            }}
             className="flex items-center gap-2 px-4 py-2 bg-white hover:bg-soft-teal text-brand-dark hover:text-brand-teal border border-brand-border hover:border-brand-teal/30 rounded-full transition-all shadow-sm active:scale-95 group font-bold text-xs"
             aria-label="Explore portfolio"
           >
             <span className="text-[10px] font-black uppercase tracking-[0.2em]">Explore Sections</span>
             <ChevronDown className="w-4 h-4 animate-bounce text-brand-teal group-hover:translate-y-0.5 transition-transform" />
-          </button>
+          </a>
         </motion.div>
       </div>
     </div>

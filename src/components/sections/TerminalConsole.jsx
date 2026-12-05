@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal as TerminalIcon, CornerDownLeft, ShieldAlert } from 'lucide-react';
-import { PROFILE, SKILL_CATEGORIES, FEATURED_PROJECTS } from '../../data/profile';
+import { PROFILE, SUMMARY, SKILL_CATEGORIES, FEATURED_PROJECTS } from '../../data/profile';
 
 const BANNER = `
 ==================================================
@@ -39,6 +39,12 @@ const THEME_STYLES = {
     btnHover: 'hover:bg-red-500/20 hover:border-red-500/40 text-red-500'
   }
 };
+
+const MATRIX_COLUMNS = Array.from({ length: 15 }, (_, i) => ({
+  duration: `${1.5 + ((i * 7) % 10) * 0.2}s`,
+  delay: `${((i * 3) % 10) * 0.2}s`,
+  chars: Array.from({ length: 25 }, (__, j) => String.fromCharCode(33 + ((i * 17 + j * 29) % 93))).join(''),
+}));
 
 export default function TerminalConsole() {
   const [themeColor, setThemeColor] = useState('yellow');
@@ -97,12 +103,14 @@ export default function TerminalConsole() {
       if (hackStage < stages.length) {
         const timer = setTimeout(() => {
           setHistory((prev) => [...prev, { text: `[!] ${stages[hackStage]}`, isCmd: false }]);
-          setHackStage((prev) => prev + 1);
+          if (hackStage === stages.length - 1) {
+            setHackActive(false);
+            setHackStage(0);
+          } else {
+            setHackStage((prev) => prev + 1);
+          }
         }, 800);
         return () => clearTimeout(timer);
-      } else {
-        setHackActive(false);
-        setHackStage(0);
       }
     }
     return undefined;
@@ -162,7 +170,7 @@ export default function TerminalConsole() {
       case 'about':
         newLogs.push({
           text: `Headline: ${PROFILE.headline}
-Bio: Accepted as a Machine Learning Engineering Intern at FlyRank AI. Optimizing ranking algorithms and ML workflows while building PathShala AI. Ready to solve complex problems.`,
+Bio: ${SUMMARY}`,
           isCmd: false
         });
         break;
@@ -194,6 +202,8 @@ Phone: ${PROFILE.phone}
 Location: ${PROFILE.location}
 LinkedIn: ${PROFILE.linkedin}
 GitHub: ${PROFILE.github}
+Kaggle: ${PROFILE.kaggle}
+Website: ${PROFILE.portfolio}
 Calendly: ${PROFILE.calendly}`,
           isCmd: false
         });
@@ -265,18 +275,18 @@ Calendly: ${PROFILE.calendly}`,
       {/* Matrix falling code overlay */}
       {matrixActive && (
         <div className="absolute inset-0 z-20 bg-slate-950/90 overflow-hidden select-none pointer-events-none flex flex-wrap justify-around">
-          {Array.from({ length: 15 }).map((_, i) => (
+          {MATRIX_COLUMNS.map((col, i) => (
             <div
               key={i}
               className={`${currentTheme.matrixText} font-bold opacity-60 text-xs sm:text-sm leading-none animate-bounce`}
               style={{
                 writingMode: 'vertical-rl',
                 textOrientation: 'upright',
-                animationDuration: `${1.5 + Math.random() * 2}s`,
-                animationDelay: `${Math.random() * 2}s`,
+                animationDuration: col.duration,
+                animationDelay: col.delay,
               }}
             >
-              {Array.from({ length: 25 }).map(() => String.fromCharCode(33 + Math.floor(Math.random() * 93))).join('')}
+              {col.chars}
             </div>
           ))}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />

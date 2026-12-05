@@ -7,12 +7,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-teal': '#0F9D8A',
+        'brand-teal': '#0A7A6C',
+        'brand-teal-dark': '#08695D',
         'brand-teal-light': '#14B8A6',
         'brand-dark': '#0F172A',
         'brand-heading': '#111827',
         'brand-body': '#64748B',
-        'brand-muted': '#94A3B8',
+        'brand-muted': '#627188',
         'brand-border': '#E2E8F0',
         'brand-surface': '#FFFFFF',
         'brand-bg': '#F8FAFC',

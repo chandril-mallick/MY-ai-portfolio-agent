@@ -186,9 +186,6 @@ export default function Startups() {
     <div className="max-w-5xl mx-auto pb-4 sm:pb-10">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-6 sm:mb-10">
         <p className="section-label mb-2 sm:mb-3">Ventures</p>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2 sm:mb-3">
-          Building the <span className="gradient-text">Future</span>
-        </h2>
         <p className="text-brand-body text-xs sm:text-sm md:text-base leading-relaxed max-w-lg mx-auto">
           Products I&apos;m building to solve real problems in education and local language understanding.
         </p>

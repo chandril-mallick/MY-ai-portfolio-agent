@@ -117,7 +117,7 @@
 
   /* ─── Gradient Text (Teal) ─── */
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-teal via-brand-teal-light to-emerald-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-teal to-emerald-700;
   }
 
   .gradient-text-warm {
@@ -149,7 +149,7 @@
 
   /* ─── CTA Button Primary (Teal) ─── */
   .cta-primary {
-    @apply flex items-center gap-2 px-5 py-3 bg-brand-teal hover:bg-brand-teal-light text-white font-bold rounded-xl transition-all duration-200 text-sm shadow-glow active:scale-95;
+    @apply flex items-center gap-2 px-5 py-3 bg-brand-teal hover:bg-brand-teal-dark text-white font-bold rounded-xl transition-all duration-200 text-sm shadow-glow active:scale-95;
   }
 
   /* ─── CTA Button Secondary ─── */

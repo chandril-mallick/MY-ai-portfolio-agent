@@ -1,11 +1,11 @@
 {
-  "name": "Chandril Mallick — AI Engineer & Full-Stack Developer",
+  "name": "Chandril Mallick — AI Engineer (RAG & LLMs), Founder of PathShala AI",
   "short_name": "Chandril Dev",
-  "description": "Portfolio of Chandril Mallick — AI Engineer, RAG Specialist, PathShala AI Founder & IEEE Researcher.",
+  "description": "Chandril Mallick is an AI engineer and CSE student in Kolkata who builds RAG and healthcare-AI systems: PathShala AI, Dabba AI, and SmartSant-IoT.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
+  "background_color": "#F8FAFC",
+  "theme_color": "#F8FAFC",
   "icons": [
     {
       "src": "/favicon.png",

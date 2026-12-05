@@ -1,0 +1,24 @@
+# Chandril Mallick — AI Engineer & Founder of PathShala AI
+
+> B.Tech CSE undergraduate at Brainware University, Kolkata (2023–2027). AI Engineer building retrieval-augmented generation (RAG), NLP, and healthcare-AI systems with Python, LangChain, FAISS, PyTorch, FastAPI, and React.
+
+Full profile: [https://chandril-dev.online/index.md](https://chandril-dev.online/index.md). Index map: [https://chandril-dev.online/sitemap.md](https://chandril-dev.online/sitemap.md).
+
+## Profile
+- [Portfolio (Markdown)](https://chandril-dev.online/index.md): Full single-page profile, experience, projects, publication, recognition, and contact.
+- [Portfolio (HTML)](https://chandril-dev.online/): Interactive portfolio web application.
+- [Resume (PDF)](https://chandril-dev.online/Chandril_Mallick_Resume.pdf): Current CV (Chandril_Mallick_Resume.pdf).
+
+## Ventures & Projects
+- [PathShala AI](https://www.pathshala-ai.com/): Bengali-first voice AI tutor for JEE, NEET, WBJEE, and UPSC preparation.
+- [Dabba AI (Study Copilot)](https://www.dabbabot.com/): Offline RAG tutor over 10,000+ academic documents using local Gemma 3:1B and FAISS ([Source](https://github.com/chandril-mallick/study-copilot)).
+- [SmartSant-IoT](https://smartsant-iot---early-disease-prediction-system.streamlit.app/): Multimodal early-disease prediction system achieving 93.06% UTI detection accuracy ([Source](https://github.com/chandril-mallick/SmartSant-IoT---Early-Disease-Prediction-System)).
+
+## Publication
+- [IEEE Xplore Paper (2026)](https://ieeexplore.ieee.org/document/11496008): A Low-Cost Smart IoT-Enabled Multimodal Sanitation System for Health Monitoring and Urinary–GI Disorders Detection via Bio-Waste Analysis.
+
+## Contact
+- [GitHub](https://github.com/chandril-mallick)
+- [LinkedIn](https://www.linkedin.com/in/chandril-mallick/)
+- [Kaggle](https://www.kaggle.com/chandrilmallick)
+- Email: chandrilmallick1@gmail.com

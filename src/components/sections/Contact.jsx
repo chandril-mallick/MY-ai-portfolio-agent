@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, MapPin, Phone, Globe, FileDown, Calendar, Briefcase, MessageSquare } from 'lucide-react';
+import { Mail, Linkedin, Github, MapPin, Phone, Globe, FileDown, Calendar, Briefcase, MessageSquare, Database } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 
 const PHONE_HREF = `tel:${PROFILE.phone.replace(/[^\d+]/g, '')}`;
@@ -13,7 +13,7 @@ const PRIMARY_CTAS = [
     sublabel: 'PDF · 2026',
     href: PROFILE.resumeUrl,
     target: '_blank',
-    style: 'bg-brand-teal hover:bg-brand-teal-light text-white border-brand-teal shadow-glow',
+    style: 'bg-brand-teal hover:bg-brand-teal-dark text-white border-brand-teal shadow-glow',
   },
   {
     id: 'contact-meeting',
@@ -68,7 +68,7 @@ export default function Contact() {
           setErrorMessage('Oops! There was a problem submitting your form.');
         }
       }
-    } catch (err) {
+    } catch {
       setErrorMessage('Network error. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
@@ -79,9 +79,9 @@ export default function Contact() {
     <div className="max-w-2xl mx-auto w-full pb-4 sm:pb-10">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-6 sm:mb-8">
         <p className="section-label mb-2 sm:mb-3">Let&apos;s Connect</p>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2 sm:mb-3">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2 sm:mb-3">
           Have a problem worth <span className="gradient-text">solving?</span>
-        </h2>
+        </h3>
         <p className="text-brand-body text-xs sm:text-sm md:text-base leading-relaxed">
           Let&apos;s build something meaningful with AI.
         </p>
@@ -159,7 +159,7 @@ export default function Contact() {
       >
         <div className="flex items-center gap-2 mb-4 sm:mb-5">
           <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-teal shrink-0" aria-hidden />
-          <h3 className="text-xs sm:text-sm font-black text-brand-heading uppercase tracking-widest">Send a Message</h3>
+          <h4 className="text-xs sm:text-sm font-black text-brand-heading uppercase tracking-widest">Send a Message</h4>
         </div>
 
         {succeeded ? (
@@ -236,7 +236,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="touch-target w-full py-3 sm:py-4 bg-brand-teal hover:bg-brand-teal-light text-white rounded-lg sm:rounded-xl font-black text-sm sm:text-base transition-all active:scale-[0.98] shadow-glow disabled:opacity-50 flex items-center justify-center gap-2"
+              className="touch-target w-full py-3 sm:py-4 bg-brand-teal hover:bg-brand-teal-dark text-white rounded-lg sm:rounded-xl font-black text-sm sm:text-base transition-all active:scale-[0.98] shadow-glow disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {submitting ? 'Sending...' : 'Send Message →'}
             </button>
@@ -254,6 +254,7 @@ export default function Contact() {
         {[
           { icon: Linkedin, label: 'LinkedIn', href: PROFILE.linkedin },
           { icon: Github, label: 'GitHub', href: PROFILE.github },
+          { icon: Database, label: 'Kaggle', href: PROFILE.kaggle },
           { icon: Globe, label: 'Website', href: PROFILE.portfolio },
         ].map((item) => (
           <a

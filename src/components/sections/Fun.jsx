@@ -1,22 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Award, Zap, Flame, Code2 } from 'lucide-react';
-import { ACHIEVEMENTS, PUBLICATION, IMPACT_METRICS } from '../../data/profile';
-
-const HACKATHONS = [
-  { name: 'Hack4Delhi', result: 'Participant', icon: '🏙️' },
-  { name: 'CONVOLVE 4.0', result: 'Participant', icon: '🌀' },
-  { name: 'Code Clash', result: 'Participant', icon: '⚔️' },
-];
+import { Trophy, Award, Flame, Code2, ExternalLink } from 'lucide-react';
+import { HACKATHONS, PUBLICATION, IMPACT_METRICS, CERTIFICATIONS } from '../../data/profile';
 
 export default function Fun() {
   return (
     <div className="max-w-4xl mx-auto pb-4 sm:pb-10 space-y-5 sm:space-y-8">
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center">
         <p className="section-label mb-2 sm:mb-3">Social Proof</p>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-brand-heading tracking-tight mb-2">
           Recognition & <span className="gradient-text">Achievements</span>
-        </h2>
+        </h3>
         <p className="text-brand-body text-xs sm:text-sm md:text-base">Research, competitions, and national recognition.</p>
       </motion.div>
 
@@ -49,9 +43,9 @@ export default function Fun() {
           </div>
           <div className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-teal tabular-nums">Top</div>
           <div className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-heading mb-2 sm:mb-3 tabular-nums">1,000</div>
-          <h3 className="font-black text-brand-heading text-sm sm:text-base md:text-lg mb-1">National Innovator</h3>
+          <h4 className="font-black text-brand-heading text-sm sm:text-base md:text-lg mb-1">SBI Youth Ideathon 2025</h4>
           <p className="text-brand-body font-medium text-xs sm:text-sm leading-relaxed">
-            Ranked among 10,000+ nationwide participants for innovation and technical impact.
+            Top 1,000 Innovators of 10,000+ nationwide participants, for SmartSant-IoT.
           </p>
         </motion.div>
 
@@ -67,9 +61,9 @@ export default function Fun() {
           </div>
           <div className="text-3xl sm:text-4xl md:text-5xl font-black text-cta-yellow tabular-nums">Top</div>
           <div className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-heading mb-2 sm:mb-3 tabular-nums">25</div>
-          <h3 className="font-black text-brand-heading text-sm sm:text-base md:text-lg mb-1">HP Dreams Unlocked</h3>
+          <h4 className="font-black text-brand-heading text-sm sm:text-base md:text-lg mb-1">HP Dreams Unlocked</h4>
           <p className="text-brand-body font-medium text-xs sm:text-sm leading-relaxed">
-            Top 25 Finalist (Tech Track) for Study Copilot — Dabba AI platform.
+            Top 25 Finalist — Tech Track 2025, for Dabba AI (Study Copilot).
           </p>
         </motion.div>
       </div>
@@ -85,7 +79,7 @@ export default function Fun() {
           <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-brand-teal shrink-0" />
           Hackathons
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
           {HACKATHONS.map((h) => (
             <div key={h.name} className="flex items-center gap-2.5 sm:gap-3 bg-white p-3 sm:p-4 rounded-xl border border-brand-border/60 hover:border-brand-teal/20 transition-all"
               style={{ boxShadow: '0 1px 3px rgba(15, 23, 42, 0.03)' }}
@@ -100,6 +94,41 @@ export default function Fun() {
         </div>
       </motion.div>
 
+      {/* Certifications & Training */}
+      {CERTIFICATIONS && CERTIFICATIONS.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="space-y-3"
+        >
+          <p className="section-label">Certifications &amp; Training</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
+            {CERTIFICATIONS.map((cert) => (
+              <div key={cert.name} className="premium-card p-3 sm:p-4 flex items-start gap-2.5">
+                <Award className="w-4 h-4 text-brand-teal shrink-0 mt-0.5" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <p className="text-brand-heading font-bold text-xs sm:text-sm truncate">{cert.name}</p>
+                  <p className="text-brand-muted text-[10px] sm:text-xs">{cert.issuer} · {cert.year}</p>
+                  <p className="text-brand-body text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mt-1">{cert.type}</p>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] font-black text-brand-teal hover:underline mt-1 uppercase tracking-wider"
+                    >
+                      <span>View</span>
+                      <ExternalLink className="w-3 h-3 shrink-0" aria-hidden />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
       {/* IEEE */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -110,12 +139,23 @@ export default function Fun() {
         <div className="w-10 h-10 sm:w-12 sm:h-12 bg-soft-teal rounded-xl sm:rounded-2xl border border-brand-teal/10 flex items-center justify-center shrink-0">
           <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-brand-teal" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-brand-teal mb-1.5">
-            IEEE Publication · {PUBLICATION.year}
+            {PUBLICATION.venue} · {PUBLICATION.year}
           </p>
           <p className="text-brand-heading font-bold text-xs sm:text-sm md:text-base leading-snug">{PUBLICATION.title}</p>
           <p className="text-brand-body text-xs sm:text-sm mt-1.5 leading-relaxed">{PUBLICATION.description}</p>
+          {PUBLICATION.url && (
+            <a
+              href={PUBLICATION.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-xl bg-soft-teal hover:bg-brand-teal text-brand-teal hover:text-white border border-brand-teal/20 text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all"
+            >
+              <span>View on IEEE Xplore</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+            </a>
+          )}
         </div>
       </motion.div>
     </div>
